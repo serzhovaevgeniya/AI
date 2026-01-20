@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Основы искусственного интеллекта | Учебный модуль для школы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .intro {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            border-left: 6px solid #3498db;
+        }
+
+        .intro h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background: #3498db;
+            color: white;
+            padding: 1.2rem;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body ul {
+            list-style: none;
+            padding-left: 1rem;
+        }
+
+        .card-body li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .card-body li:last-child {
+            border-bottom: none;
+        }
+
+        .resources {
+            background: #e8f4fc;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .resources h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .resource-item h3 {
+            color: #2980b9;
+            margin-bottom: 0.8rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2ecc71;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #27ae60;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3498db;
+            color: #3498db;
+        }
+
+        .btn-outline:hover {
+            background: #3498db;
+            color: white;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: #ecf0f1;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .module-structure {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        .module-structure h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-block {
+            background: #f8f9fa;
+            border-left: 5px solid #9b59b6;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .module-block h3 {
+            color: #8e44ad;
+        }
+
+        .accordion {
+            margin: 2rem 0;
+        }
+
+        .accordion-item {
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .accordion-header {
+            background: #34495e;
+            color: white;
+            padding: 1.2rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-content {
+            background: white;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .accordion-content.active {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка сайта -->
+    <header>
+        <h1>🧠 Основы искусственного интеллекта</h1>
+        <p>Учебный модуль для учащихся 7–9 классов | 14 часов | Практико-ориентированный подход</p>
+        <p style="margin-top: 1rem;">
+            <a href="#start" class="btn">Начать изучение</a>
+            <a href="#materials" class="btn btn-outline">Материалы для учителя</a>
+        </p>
+    </header>
+
+    <!-- Основной контейнер -->
+    <div class="container">
+
+        <!-- Введение -->
+        <section class="intro" id="start">
+            <h2>О модуле</h2>
+            <p>Данный учебный модуль разработан для интеграции в курс информатики основной школы. Он направлен на формирование у учащихся целостного представления об искусственном интеллекте, развитие практических навыков работы с алгоритмами машинного обучения и понимание социально-этических аспектов ИИ.</p>
+            <p><strong>Формат:</strong> 14 часов (1 час в неделю) | <strong>Класс:</strong> 7–9 | <strong>ФГОС-совместимый</strong></p>
+        </section>
+
+        <!-- Структура модуля -->
+        <section class="module-structure">
+            <h2>📚 Структура модуля (3 блока)</h2>
+
+            <div class="module-block">
+                <h3>Блок 1. Что такое ИИ и как он учится? (4 часа)</h3>
+                <ul>
+                    <li>Урок 1: ИИ вокруг нас: мифы и реальность</li>
+                    <li>Урок 2: От программ по правилам к машинному обучению</li>
+                    <li>Урок 3: Работа с данными</li>
+                    <li>Урок 4: Проект: определяем цель и собираем данные</li>
+                </ul>
+            </div>
+
+            <div class="module-block">
+                <h3>Блок 2. Как работает машинное обучение? Создаем свою модель (6 часов)</h3>
+                <ul>
+                    <li>Урок 5: Что такое классификация?</li>
+                    <li>Урок 6: Нейросеть: цифровой «мозг»</li>
+                    <li>Урок 7: Как модель находит закономерности?</li>
+                    <li>Урок 8: Тестируем и оцениваем модель</li>
+                    <li>Урок 9: Проект: обучаем и тестируем свою модель</li>
+                </ul>
+            </div>
+
+            <div class="module-block">
+                <h3>Блок 3. ИИ и общество: взгляд в будущее (4 часа)</h3>
+                <ul>
+                    <li>Урок 10: Может ли ИИ ошибаться и почему? Смещение в данных</li>
+                    <li>Урок 11: Этические дилеммы ИИ</li>
+                    <li>Урок 12–13: Проект: финальная доработка и презентация</li>
+                    <li>Урок 14: ИИ-профессии будущего</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Карточки с информацией -->
+        <section class="cards">
+            <div class="card">
+                <div class="card-header" style="background: #e74c3c;">🎯 Цели модуля</div>
+                <div class="card-body">
+                    <ul>
+                        <li>Сформировать целостное представление об ИИ</li>
+                        <li>Развить практические навыки работы с ML-алгоритмами</li>
+                        <li>Освоить ключевые понятия: данные, модель, обучение</li>
+                        <li>Воспитать критическое отношение к технологиям ИИ</li>
+                        <li>Познакомить с профессиями в сфере Data Science</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" style="background: #f39c12;">🛠 Инструменты</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Lobe AI</strong> — визуальный конструктор моделей</li>
+                        <li><strong>Machine Learning for Kids</strong> — платформа для обучения</li>
+                        <li><strong>Study AI</strong> — доступ к нейросетям онлайн</li>
+                        <li><strong>«Урок цифры»</strong> — готовые материалы</li>
+                        <li><strong>НейроКрокодил</strong> — игра для знакомства с ИИ</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header" style="background: #27ae60;">📘 Результаты</div>
+                <div class="card-body">
+                    <ul>
+                        <li>Предметные: понимание ИИ, создание своей модели</li>
+                        <li>Метапредметные: развитие УУД, проектная работа</li>
+                        <li>Личностные: этическое мышление, профориентация</li>
+                        <li>Готовый групповой проект по созданию ИИ-приложения</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ресурсы и материалы -->
+        <section class="resources" id="materials">
+            <h2>📂 Материалы для скачивания</h2>
+            <div class="resource-grid">
+                <div class="resource-item">
+                    <h3>Рабочие листы</h3>
+                    <p>Готовые листы для уроков 1–4 с заданиями.</p>
+                    <a href="C:\Users\Пользователь\Desktop\Курсовая работа\Рабочие листы.zip" download class="btn">Скачать все</a>
+                </div>
+                <div class="resource-item">
+                    <h3>Технологические карты</h3>
+                    <p>Подробные ТКУ для уроков 1-4.</p>
+                    <a href="C:\Users\Пользователь\Desktop\Курсовая работа\ТКУ.zip" download class="btn">Скачать</a>
+                </div>
+                            </div>
+        </section>
+
+        <!-- FAQ / Аккордеон -->
+        <section class="accordion">
+            <h2 style="margin-bottom: 1.5rem;">❓ Часто задаваемые вопросы</h2>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Для какого возраста подходит модуль?
+                    <span>+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Модуль разработан для учащихся 7–9 классов (13–16 лет) с учётом возрастных когнитивных особенностей подростков.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Нужны ли специальные знания программирования?
+                    <span>+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Нет. Модуль использует визуальные инструменты (Lobe AI, Machine Learning for Kids), не требующие написания кода.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Сколько времени займёт подготовка учителя?
+                    <span>+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Все материалы готовы к использованию. Достаточно ознакомиться с технологическими картами и инструментами (2–3 часа).</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Можно ли адаптировать модуль под свою школу?
+                    <span>+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Да, модуль гибкий: можно менять порядок уроков, добавлять свои проекты, использовать альтернативные инструменты.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ссылки на внешние ресурсы -->
+        <section style="background: #d5f4e6; padding: 2rem; border-radius: 12px; margin: 2rem 0;">
+            <h2 style="color: #2c3e50;">🔗 Полезные ссылки</h2>
+            <ul style="margin-top: 1rem; list-style: none;">
+                <li><a href="https://lobe-ia.vercel.app/">🌐 Lobe AI — конструктор моделей ИИ</a></li>
+                <li><a href="https://machinelearningforkids.co.uk/" target="_blank">🧒 Machine Learning for Kids</a></li>
+                <li><a href="https://урокцифры.рф/lessons">📘 «Урок цифры» — готовые уроки по ИИ</a></li>
+                <li><a href="https://study24.ai/" target="_blank">🤖 Study AI — нейросети онлайн</a></li>
+                <li><a href="https://allwebgames.com/ru/g/223098" target="_blank">🎮 НейроКрокодил — игра-угадайка</a></li>
+            </ul>
+        </section>
+
+    </div>
+
+    <!-- Подвал -->
+    <footer>
+        <p>📚 Учебный модуль «Основы искусственного интеллекта» для основной школы</p>
+        <p>© 2026 | Разработано в рамках курсовой работы по педагогическому образованию</p>
+        <p>ЮУрГГПУ | Факультет естественного и математического образования | Кафедра математики и информатики</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+            Контакт: example@edu.ru | Материалы распространяются по лицензии CC BY-NC-SA 4.0
+        </p>
+    </footer>
+
+    <script>
+        // Активация аккордеона
+        function toggleAccordion(header) {
+            const content = header.nextElementSibling;
+            const isActive = content.classList.contains('active');
+            
+            // Закрыть все остальные
+            document.querySelectorAll('.accordion-content').forEach(item => {
+                item.classList.remove('active');
+                item.previousElementSibling.querySelector('span').textContent = '+';
+            });
+            
+            // Открыть текущий, если был закрыт
+            if (!isActive) {
+                content.classList.add('active');
+                header.querySelector('span').textContent = '−';
+            }
+        }
+
+        // Плавная прокрутка по якорям
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
